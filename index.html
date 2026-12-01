@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[DOPLNIŤ: Meno / Značka] — osobné finančné poradenstvo</title>
+<meta name="description" content="Prémiové osobné finančné poradenstvo: hypotéky, investície, ochrana príjmu a dlhodobý finančný plán. Jasná stratégia a pokoj na duši.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&family=Average+Sans&family=EB+Garamond:wght@400;500&family=Montserrat:wght@500;600&display=swap">
+<style>
+/* ===== VLASTNÉ FONTY ===== */
+@font-face{font-family:"Moderniz";src:url("/fonts/Moderniz.woff2") format("woff2"),url("/fonts/Moderniz.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"AppleGaramond";src:url("/fonts/AppleGaramond.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+
+/* ===== TOKENY: farby a písmo meníte tu ===== */
+:root{
+  --navy:#0e1b36; --navy2:#16294d; --gold:#c0913f; --gold-ink:#1a1304;
+  --bg:#fbf9f4; --alt:#f3efe6; --card:#ffffff; --text:#14213d; --muted:#5a6478; --line:#e6e0d2;
+  --font-display:"Moderniz","Montserrat","Century Gothic","Avenir Next",system-ui,sans-serif;
+  --font-serif-secondary:"AppleGaramond","Apple Garamond","EB Garamond",Garamond,Georgia,serif;
+  --font-sans:"Fira Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-button:"Average Sans","Fira Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --serif:var(--font-serif-secondary); --sans:var(--font-sans);
+  --shadow:0 1px 2px rgba(14,27,54,.05),0 14px 40px -12px rgba(14,27,54,.16);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --hero-img:none;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0b1326;--alt:#0f192f;--card:#142039;--text:#eef0f6;--muted:#a3adc2;--line:#223052;--shadow:0 14px 40px -12px rgba(0,0,0,.5);color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0b1326;--alt:#0f192f;--card:#142039;--text:#eef0f6;--muted:#a3adc2;--line:#223052;--shadow:0 14px 40px -12px rgba(0,0,0,.5);color-scheme:dark}
+
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.02rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+body.modal-open{overflow:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--font-sans);font-weight:500;line-height:1.12;letter-spacing:-.015em;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,5.8vw,4.2rem)}
+h2{font-size:clamp(1.9rem,3.8vw,2.9rem)}
+h3{font-size:1.3rem}
+p{margin:0 0 1em;color:var(--muted)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.2rem,4vw,2rem)}
+section{padding:clamp(4rem,10vw,7.5rem) 0}
+.alt{background:var(--alt)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;background:#fff;color:#000;padding:.6rem 1rem;z-index:100}
+.skip:focus{left:8px;top:8px}
+.kicker{display:inline-flex;align-items:center;gap:.7rem;font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+.ph{background:rgba(192,145,63,.16);padding:0 .25em;border-radius:3px;font-style:normal}
+
+/* ===== ANIMOVANÉ TLAČIDLÁ: "Dohodnúť konzultáciu" a "Ako pracujem" ===== */
+.btn-anim{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 1.8rem;border:1px solid transparent;border-radius:2px;font:600 .8rem var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
+.btn-anim::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.3) 50%,transparent 75%);transform:translateX(-120%);transition:transform .65s var(--ease);pointer-events:none}
+.btn-anim:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px rgba(192,145,63,.72)}
+.btn-anim:hover::after{transform:translateX(120%)}
+.btn-anim:active{transform:translateY(0) scale(.99)}
+.btn-anim.gold{background:var(--gold);color:var(--gold-ink)}
+.btn-anim.ghost{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-anim.ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.75)}
+.btn-anim.dark{background:var(--navy);color:#fff}
+.btn-anim.dark:hover{box-shadow:0 12px 24px -10px rgba(14,27,54,.45)}
+
+/* Základné tlačidlo bez extra animácií (napr. odoslanie formulára) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 1.8rem;border:1px solid transparent;border-radius:2px;font:600 .8rem var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--gold-ink)}
+.btn.dark{background:var(--navy);color:#fff}
+
+/* ===== HLAVIČKA A NAVIGÁCIA (s animáciami a presným poradím) ===== */
+header{position:fixed;inset:0 0 auto 0;z-index:50;color:#fff;padding-top:env(safe-area-inset-top,0px);transition:background .35s var(--ease),box-shadow .35s var(--ease),backdrop-filter .35s var(--ease)}
+header.solid{background:rgba(14,27,54,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:80px;gap:1.5rem}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:var(--serif);font-size:1.25rem;font-weight:600;transition:transform .3s var(--ease),color .25s var(--ease);white-space:nowrap}
+.logo:hover{transform:translateY(-1px);color:var(--gold)}
+.logo svg{width:34px;height:34px;transition:transform .45s var(--ease);flex-shrink:0}
+.logo:hover svg{transform:rotate(12deg)}
+.menu{display:flex;align-items:center;gap:1.85rem;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.menu a:not(.btn):not(.btn-anim){position:relative;opacity:.85;padding:.25rem 0;transition:opacity .25s var(--ease),color .25s var(--ease),transform .25s var(--ease);white-space:nowrap}
+.menu a:not(.btn):not(.btn-anim)::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .32s var(--ease)}
+.menu a:not(.btn):not(.btn-anim):hover::after,.menu a.on::after{transform:scaleX(1);transform-origin:left}
+.menu a:not(.btn):not(.btn-anim):hover,.menu a.on{opacity:1;color:var(--gold)}
+.menu a:not(.btn):not(.btn-anim):hover{transform:translateY(-1px)}
+.menu .btn-anim{padding:.75rem 1.35rem;white-space:nowrap}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.6);color:#fff;padding:.45rem .9rem;font:inherit;cursor:pointer;border-radius:2px;transition:border-color .25s var(--ease),background .25s var(--ease),transform .2s var(--ease)}
+.burger:hover{border-color:var(--gold);background:rgba(255,255,255,.08)}
+.burger:active{transform:scale(.97)}
+@media(max-width:1040px){
+  .burger{display:block}
+  .menu{display:flex;opacity:0;pointer-events:none;transform:translateY(-10px);position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:flex-start;gap:1.1rem;background:rgba(14,27,54,.98);padding:1.4rem clamp(1.2rem,4vw,2rem) 2rem;border-top:1px solid rgba(255,255,255,.08);transition:opacity .28s var(--ease),transform .28s var(--ease)}
+  .menu.open{opacity:1;pointer-events:auto;transform:none}
+}
+
+/* ===== HERO ===== */
+.hero{position:relative;color:#fff;padding:150px 0 0;overflow:hidden;min-height:min(780px,100svh);display:flex;flex-direction:column;
+  background:linear-gradient(100deg,rgba(14,27,54,.96) 0%,rgba(14,27,54,.82) 50%,rgba(22,41,77,.6) 100%),var(--hero-img),linear-gradient(160deg,#16294d,#0e1b36)}
+.hero::before{content:"";position:absolute;right:-6%;top:12%;width:46%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(192,145,63,.35);box-shadow:inset 0 0 0 60px rgba(192,145,63,.04),0 0 0 60px rgba(192,145,63,.03)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center;flex:1;padding-bottom:3rem}
+.hero h1{color:#fff;max-width:11em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{color:#d8deec;font-size:1.12rem;max-width:34em}
+.cta-row{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.portrait{aspect-ratio:4/5;max-width:380px;justify-self:end;width:100%;border-radius:200px 200px 4px 4px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(170deg,rgba(255,255,255,.14),rgba(255,255,255,.03));display:grid;place-items:center;text-align:center;color:#cfd6e8;font-size:.85rem;padding:2rem}
+.metrics{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.14)}
+.metrics div{padding:1.6rem 1rem 1.8rem 0}
+.metrics b{display:block;font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:500;color:var(--gold);line-height:1.1}
+.metrics span{font-size:.82rem;color:#c3cbe0}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.portrait{justify-self:start;max-width:260px}.metrics{grid-template-columns:1fr 1fr}.hero::before{width:90%}}
+
+/* ===== FILOZOFIA ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.versus{display:grid;gap:1rem}
+.vs{background:var(--card);border:1px solid var(--line);padding:1.6rem 1.8rem;box-shadow:var(--shadow)}
+.vs small{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:.4rem}
+.vs.good{border-left:3px solid var(--gold)}
+.vs.good small{color:var(--gold)}
+.vs p{margin:0;color:var(--text)}
+
+/* ===== 4 PILIERE (BENTO) ===== */
+.head{max-width:44rem;margin-bottom:3rem}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2rem}
+.tile{background:var(--card);border:1px solid var(--line);padding:2.2rem 2rem;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.tile.a{grid-column:span 4}.tile.b{grid-column:span 2}.tile.c{grid-column:span 2}.tile.d{grid-column:span 4}
+.tile.navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tile.navy p{color:#cdd5e8}.tile.navy h3{color:#fff}
+.ico{width:44px;height:44px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1.3rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:1.2rem 0 0;list-style:none}
+.tags li{font-size:.74rem;padding:.3rem .8rem;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+.tile.navy .tags li{border-color:rgba(255,255,255,.25);color:#d6dcee}
+.more{display:inline-block;margin-top:1.2rem;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.more::after{content:" →"}
+.note{font-size:.8rem;color:var(--muted);margin-top:1.8rem}
+@media(max-width:860px){.bento{grid-template-columns:1fr}.tile.a,.tile.b,.tile.c,.tile.d{grid-column:auto}}
+
+/* ===== PROCES – ČASOVÁ OS (animácia len na tlačidle Dohodnúť konzultáciu) ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:var(--line)}
+.step{position:relative}
+.step i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);color:var(--gold);font:600 1.05rem var(--serif);font-style:normal;margin-bottom:1.3rem;position:relative}
+.alt .step i{background:var(--alt)}
+.process-cta{margin-top:2.4rem}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:2rem}.steps::before{left:27px;right:auto;top:0;bottom:0;width:1px;height:auto}.step{padding-left:76px}.step i{position:absolute;left:0;top:0;margin:0}}
+
+/* ===== O MNE ===== */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.photo{aspect-ratio:4/5;background:linear-gradient(165deg,var(--navy2),var(--navy));color:#cfd6e8;display:grid;place-items:center;text-align:center;font-size:.85rem;padding:2rem;position:relative}
+.photo::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--gold);z-index:-1}
+.values{list-style:none;margin:1.5rem 0 2rem;padding:0;display:grid;gap:1rem}
+.values li{padding-left:1.8rem;position:relative;color:var(--text)}
+.values li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1px;background:var(--gold);box-shadow:0 0 0 .5px var(--gold)}
+.values b{font-weight:600}
+
+/* ===== REFERENCIE + FAQ ===== */
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:5rem}
+@media(max-width:900px){.refs{grid-template-columns:1fr}}
+.ref{background:var(--card);border:1px solid var(--line);padding:2rem;box-shadow:var(--shadow)}
+.ref::before{content:"“";display:block;font:600 3.5rem/0.6 var(--serif);color:var(--gold);margin-bottom:.8rem}
+.ref p{color:var(--text)}
+.ref cite{font-style:normal;font-weight:600;font-size:.85rem}
+.faq{max-width:820px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:1.3rem 0}
+summary{cursor:pointer;font:500 1.15rem var(--serif);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:1.6rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:.9rem 0 0}
+
+/* ===== VYLEPŠENÉ MODÁLNE OKNO KONZULTÁCIE + ANIMÁCIE ===== */
+.modal-backdrop{position:fixed;inset:0;z-index:120;display:flex;opacity:0;pointer-events:none;align-items:center;justify-content:center;padding:clamp(1rem,4vw,2rem);background:radial-gradient(circle at 75% 15%,rgba(192,145,63,.14),transparent 48%),rgba(6,12,26,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow-y:auto;transition:opacity .32s var(--ease)}
+.modal-backdrop.open{opacity:1;pointer-events:auto}
+.modal-card{position:relative;overflow:hidden;width:min(100%,900px);max-height:92svh;overflow-y:auto;background:linear-gradient(165deg,#132345 0%,var(--navy) 60%,#0a1326 100%);color:#fff;border:1px solid rgba(192,145,63,.42);box-shadow:0 32px 90px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.05) inset;border-radius:6px;padding:clamp(1.6rem,4vw,2.6rem);transform:translateY(24px) scale(.965);opacity:0;transition:transform .42s var(--ease),opacity .32s var(--ease)}
+.modal-card::before{content:"";position:absolute;top:-120px;right:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(192,145,63,.18),transparent 70%);pointer-events:none}
+.modal-backdrop.open .modal-card{transform:none;opacity:1}
+
+.modal-head{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-between;gap:1.2rem;margin-bottom:1.6rem;padding-bottom:1.2rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.modal-head h2{color:#fff;margin-bottom:.4rem}
+.modal-head p{color:#d3dcf0;margin:0;max-width:44ch}
+.modal-close{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),transform .35s var(--ease)}
+.modal-close:hover{background:rgba(192,145,63,.18);border-color:var(--gold);color:#f5deb0;transform:rotate(90deg) scale(1.04)}
+.modal-close:active{transform:rotate(90deg) scale(.95)}
+
+.modal-body{position:relative;z-index:1;display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(1.4rem,3.5vw,2.2rem);align-items:start}
+@media(max-width:820px){.modal-body{grid-template-columns:1fr}}
+
+.modal-backdrop.open .modal-head{animation:modalItemIn .45s .06s var(--ease) both}
+.modal-backdrop.open .info{animation:modalItemIn .48s .12s var(--ease) both}
+.modal-backdrop.open form{animation:modalItemIn .52s .16s var(--ease) both}
+@keyframes modalItemIn{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:none}
+}
+
+.info{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:1.35rem 1.45rem}
+.info dt{font-size:.7rem;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);margin-top:1.15rem;font-weight:600}
+.info dt:first-child{margin-top:0}
+.info dd{margin:.25rem 0 0;color:#eef2fa;font-size:.94rem}
+.info dd a{border-bottom:1px solid transparent;transition:color .2s var(--ease),border-color .2s var(--ease)}
+.info dd a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+
+form{display:grid;gap:1rem;background:var(--card);color:var(--text);padding:1.85rem;border-radius:4px;box-shadow:0 18px 44px rgba(0,0,0,.28);border:1px solid rgba(192,145,63,.2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+label{display:grid;gap:.38rem;font-size:.8rem;font-weight:600}
+input,select,textarea{font:inherit;font-weight:400;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:.8rem .95rem;width:100%;transition:border-color .22s var(--ease),box-shadow .22s var(--ease),background .22s var(--ease)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);background:var(--card);box-shadow:0 0 0 3px rgba(192,145,63,.18);outline:none}
+textarea{min-height:96px;resize:vertical}
+
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;border:0;padding:0;margin:0}
+.chips legend{font-size:.8rem;font-weight:600;padding:0;margin-bottom:.5rem}
+.chips label{display:block;font-weight:500}
+.chips input{position:absolute;opacity:0;width:auto}
+.chips span{display:inline-block;padding:.46rem .95rem;border:1px solid var(--line);border-radius:99px;font-size:.8rem;cursor:pointer;color:var(--muted);background:var(--bg);transition:background .22s var(--ease),border-color .22s var(--ease),color .22s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease)}
+.chips span:hover{border-color:var(--gold);color:var(--text);transform:translateY(-1px)}
+.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff;transform:translateY(-1px);box-shadow:0 6px 14px -6px rgba(14,27,54,.45)}
+.chips input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+
+.check{display:flex;gap:.65rem;align-items:flex-start;font-weight:400;color:var(--muted);font-size:.8rem}
+.check input{width:auto;margin-top:.32rem;accent-color:var(--gold);flex-shrink:0}
+.err{border-color:#d64545!important;box-shadow:0 0 0 3px rgba(214,69,69,.16)!important;animation:modalShake .34s var(--ease)}
+@keyframes modalShake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  75%{transform:translateX(5px)}
+}
+.status{min-height:1.4em;margin:0;font-size:.9rem;font-weight:500;color:var(--gold)!important;animation:modalItemIn .28s var(--ease) both}
+form .btn{justify-self:start}
+
+footer{background:#080f20;color:#a3adc2;padding:2.6rem 0;font-size:.82rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem}
+footer a:hover{color:#fff}
+
+/* ===== NÁSTROJE: VYLEPŠENÉ ANIMÁCIE TLAČIDIEL ===== */
+.tabs{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1.5rem;border-bottom:1px solid var(--line)}
+.tabs button{position:relative;background:none;border:0;border-bottom:2px solid transparent;padding:.9rem 1.2rem;font:600 .8rem var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);cursor:pointer;margin-bottom:-1px;transition:color .25s var(--ease),border-color .3s var(--ease),transform .25s var(--ease),background .25s var(--ease)}
+.tabs button:hover{color:var(--text);transform:translateY(-1px);background:rgba(192,145,63,.05)}
+.tabs button:active{transform:translateY(0) scale(.98)}
+.tabs button[aria-selected=true]{color:var(--text);border-color:var(--gold);background:rgba(192,145,63,.08)}
+
+.panel{display:none;grid-template-columns:.9fr 1.1fr;gap:1.2rem;align-items:start}
+.panel.on{display:grid}
+@media(max-width:900px){.panel.on{grid-template-columns:1fr}}
+.tcard{background:var(--card);border:1px solid var(--line);padding:1.8rem;box-shadow:var(--shadow)}
+.tcard h3{font-size:1.15rem;margin-bottom:1.2rem}
+.tcard h4{font:600 .78rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 .7rem}
+.fld{margin-bottom:1.3rem}
+.fld>label{display:block;font-size:.82rem;font-weight:600;margin-bottom:.4rem}
+.fin{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem}
+.fin input{max-width:150px}
+.fin span{color:var(--muted);font-size:.85rem}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold);height:22px}
+.sw{display:flex;align-items:center;gap:.6rem;font-size:.85rem;font-weight:500;margin-bottom:1.3rem}
+.sw input{width:auto}
+.big{font-family:var(--serif);font-size:clamp(2.2rem,5vw,3.2rem);line-height:1.1;margin:.5rem 0}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.4rem 0}
+.kpi small{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.kpi b{font-family:var(--serif);font-size:1.4rem;font-weight:500}
+.gauge{position:relative;height:12px;background:linear-gradient(90deg,#3f9b6a 0 40%,#d4a03a 40% 60%,#d25b4d 60% 100%);border-radius:99px;margin:1.6rem 0 .4rem}
+.gauge i{position:absolute;top:-6px;width:4px;height:24px;background:var(--text);border-radius:2px;transform:translateX(-50%)}
+.gl{position:relative;height:1.2rem;font-size:.7rem;color:var(--muted)}
+.gl span{position:absolute;transform:translateX(-50%)}
+.badge{display:inline-block;padding:.3rem .9rem;border-radius:99px;font-size:.76rem;font-weight:600;color:#fff;letter-spacing:.04em}
+.b-ok{background:#2f8a5c}.b-mid{background:#9c7216}.b-bad{background:#c24a3c}
+.legal{font-size:.76rem;color:var(--muted);margin:1.2rem 0 0}
+.brow{display:grid;grid-template-columns:1fr 110px 36px;gap:.5rem;margin-bottom:.5rem}
+.brow input{padding:.6rem .8rem}
+.brow button{background:none;border:1px solid var(--line);color:var(--muted);cursor:pointer;border-radius:2px;transition:color .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease),transform .22s var(--ease)}
+.brow button:hover{color:#d64545;border-color:#d64545;background:rgba(214,69,69,.09);transform:scale(1.06)}
+.brow button:active{transform:scale(.95)}
+
+.addrow{background:none;border:1px dashed var(--line);color:var(--muted);padding:.55rem 1rem;cursor:pointer;font:500 .8rem var(--sans);margin:.3rem 0 1.4rem;border-radius:2px;transition:border-color .28s var(--ease),color .28s var(--ease),background .28s var(--ease),transform .28s var(--ease)}
+.addrow:hover{border-color:var(--gold);border-style:solid;color:var(--text);background:rgba(192,145,63,.08);transform:translateX(4px)}
+.addrow:active{transform:translateX(2px) scale(.99)}
+
+.donut{display:grid;grid-template-columns:150px 1fr;gap:1.2rem;align-items:center;margin:1.2rem 0}
+@media(max-width:520px){.donut{grid-template-columns:1fr}}
+.leg{list-style:none;margin:0;padding:0;font-size:.82rem;display:grid;gap:.3rem}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.5rem}
+.tbl{max-height:260px;overflow:auto;margin-top:.8rem}
+table{border-collapse:collapse;width:100%;font-size:.82rem}
+th,td{padding:.4rem .6rem;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+
+/* Vylepšené animácie akčných tlačidiel v nástrojoch */
+.btn-anim.sm{padding:.78rem 1.25rem;font-size:.74rem}
+.btn-anim.cta-t{box-shadow:0 8px 20px -10px rgba(192,145,63,.55)}
+.btn-anim.cta-t:hover{transform:translateY(-2px) scale(1.015);box-shadow:0 14px 28px -10px rgba(192,145,63,.8)}
+.btn-anim.dark.sm:hover{background:var(--navy2);box-shadow:0 10px 22px -10px rgba(14,27,54,.55)}
+
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.chartleg{display:flex;gap:1.2rem;font-size:.78rem;color:var(--muted);margin:.4rem 0 .8rem}
+.chartleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.4rem}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ===== TYPOGRAFIA: ROLY PÍSIEM ===== */
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(1.9rem,4.4vw,3.3rem);line-height:1.15;letter-spacing:.01em}
+.hero h1{max-width:14em}
+h2{font-family:var(--font-serif-secondary);font-weight:400;font-size:clamp(2.1rem,4.2vw,3.2rem);line-height:1.1;letter-spacing:-.01em}
+h3,h4,h5,h6,summary,.big,.kpi b,.metrics b,.step i{font-family:var(--font-sans)}
+h3{font-weight:600;letter-spacing:0}
+summary{font-weight:500;font-size:1.1rem}
+.big,.metrics b,.kpi b{font-weight:500;letter-spacing:-.01em}
+.logo{font-family:var(--font-display);font-weight:400;font-size:1.05rem;letter-spacing:.02em}
+.ref::before{font-family:var(--font-serif-secondary)}
+button,.btn,.btn-anim,.tabs button,.addrow,.burger,.brow button{font-family:var(--font-button)}
+.btn,.btn-anim{letter-spacing:.1em}
+</style>
+</head>
+<body>
+<a class="skip" href="#obsah">Preskočiť na obsah</a>
+
+<!-- ===== HLAVIČKA (položky v presnom poradí ako sekcie na stránke) ===== -->
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#hero" aria-label="Domov">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l16 9v18l-16 9L4 29V11z" fill="#c0913f"/><path d="M20 2l16 9-16 9-16-9z" fill="#f1d9a4"/><path d="M20 20v18L4 29V11z" fill="#8c6a2a"/></svg>
+      [DOPLNIŤ: Meno / Značka]
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Hlavná navigácia">
+      <a class="on" href="#hero">Domov</a>
+      <a href="#sluzby">Služby</a>
+      <a href="#proces">Ako pracujem</a>
+      <a href="#o-mne">O mne</a>
+      <a href="#referencie">Referencie</a>
+      <a href="#nastroje">Nástroje</a>
+      <button type="button" class="btn-anim gold" data-open-consult>Dohodnúť konzultáciu</button>
+    </nav>
+  </div>
+</header>
+
+<main id="obsah">
+<!-- ===== 1. HERO ===== -->
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Osobné finančné poradenstvo</span>
+      <h1>Financie s jasným plánom. <em>Pokoj</em> na dlhé roky.</h1>
+      <p class="lead">Hypotéky, investície, ochranu príjmu a dôchodok spojím do jednej stratégie. Bez tlaku na produkty, s dôrazom na vaše ciele a dlhodobý vzťah.</p>
+      <div class="cta-row"><button type="button" class="btn-anim gold" data-open-consult>Dohodnúť konzultáciu</button><a class="btn-anim ghost" href="#proces">Ako pracujem</a></div>
+    </div>
+    <div class="portrait" role="img" aria-label="Miesto pre portrét poradcu">Miesto pre portrét<br><span class="ph" style="color:#fff">[DOPLNIŤ: fotografia poradcu]</span></div>
+  </div>
+</section>
+
+<!-- ===== FILOZOFIA ===== -->
+<section>
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Filozofia</span>
+      <h2>Peniaze sa najčastejšie strácajú chaosom, nie pechom.</h2>
+      <p>Zmluva tu, poistka tam, sporenie, ktoré nikto nesleduje. Bez celkového plánu sa rozhodnutia nasledujú náhodne a platíte za veci, ktoré nepotrebujete, zatiaľ čo dôležité riziká ostávajú nekryté.</p>
+      <p>Moja práca je priniesť do toho systém: jeden prehľad, jasné priority a rozhodnutia, ktoré viete vysvetliť aj sami sebe.</p>
+    </div>
+    <div class="versus">
+      <div class="vs"><small>Bežne</small><p>Rozhodnutia po častiach, rôzni poradcovia, nikto nevidí celok.</p></div>
+      <div class="vs good"><small>So mnou</small><p>Jeden plán, jeden partner, ktorý vidí celý obraz a upravuje ho s vami v čase.</p></div>
+      <div class="vs"><small>Výsledok</small><p>Nižšie zbytočné náklady, krytie podstatných rizík a istota, že idete správnym smerom.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. SLUŽBY ===== -->
+<section id="sluzby" class="alt">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Služby</span><h2>Štyri piliere jedného finančného plánu</h2><p>Každý pilier funguje samostatne. Najlepšie výsledky prináša, keď sú prepojené.</p></div>
+    <div class="bento">
+      <article class="tile a navy"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38V20l16-12 16 12v18z"/><path d="M19 38V26h10v12"/></svg><h3>Bývanie a financovanie</h3><p>Hypotéky na mieru, optimalizácia existujúcich úverov a bezpečné financovanie nehnuteľností. Porovnám ponuky a pripravím vás na každý krok.</p><ul class="tags"><li>Kúpa</li><li>Refinancovanie</li><li>Refixácia</li><li>Úvery</li></ul></article>
+      <article class="tile b"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40V8M6 40h36"/><path d="M12 32l9-10 7 6 12-16"/></svg><h3>Investovanie a majetok</h3><p>Dlhodobé zhodnocovanie, rezerva a pasívny príjem s rozumným riadením rizika.</p></article>
+      <article class="tile c"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 23l5 5 9-10"/></svg><h3>Ochrana príjmu a rodiny</h3><p>Životné a neživotné poistenie nastavené tak, aby skutočne krylo to podstatné.</p></article>
+      <article class="tile d"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 5"/></svg><h3>Komplexný plán a dôchodok</h3><p>Prepojím všetky financie do jednej stratégie na 5, 10 aj 30 rokov dopredu. S pravidelnou revíziou, aby plán žil spolu s vami.</p><ul class="tags"><li>Rezerva</li><li>Dôchodok</li><li>Deti</li><li>Revízia zmlúv</li></ul></article>
+    </div>
+    <p class="note">Investovanie je spojené s rizikom straty hodnoty vloženej sumy a minulá výkonnosť nie je zárukou budúcich výnosov. <span class="ph">[DOPLNIŤ: právne upozornenia podľa vašej registrácie]</span></p>
+  </div>
+</section>
+
+<!-- ===== 3. AKO PRACUJEM ===== -->
+<section id="proces">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Ako pracujem</span><h2>Transparentný postup v štyroch krokoch</h2></div>
+    <div class="steps">
+      <div class="step"><i>1</i><h3>Spoznanie a ciele</h3><p>Nezáväzný rozhovor (cca 30 minút). Zistím, kde ste a kam chcete smerovať.</p></div>
+      <div class="step"><i>2</i><h3>Hĺbková analýza</h3><p>Prejdeme príjmy, výdavky, zmluvy a produkty. Nájdeme medzery aj zbytočné platby.</p></div>
+      <div class="step"><i>3</i><h3>Plán na mieru</h3><p>Dostanete prehľadný návrh v číslach s vysvetlením a alternatívami.</p></div>
+      <div class="step"><i>4</i><h3>Realizácia a servis</h3><p>Pomôžem s vybavením a ostávam nablízku: revízie, refixácie, zmeny v živote.</p></div>
+    </div>
+    <div class="process-cta"><button type="button" class="btn-anim gold" data-open-consult>Dohodnúť konzultáciu</button></div>
+  </div>
+</section>
+
+<!-- ===== 4. O MNE ===== -->
+<section id="o-mne" class="alt">
+  <div class="wrap about">
+    <div class="photo" role="img" aria-label="Miesto pre fotografiu poradcu">Miesto pre fotografiu<br><span class="ph" style="color:#fff">[DOPLNIŤ: fotografia]</span></div>
+    <div>
+      <span class="kicker">O mne</span>
+      <h2>Partner na dlhú trať, nie predajca produktov</h2>
+      <p><span class="ph">[DOPLNIŤ: osobný príbeh, vzdelanie, certifikácie a prečo ste sa financiám začali venovať]</span></p>
+      <ul class="values">
+        <li><b>Dlhodobý vzťah.</b> Úspech merám tým, že ma klienti odporučia vlastnej rodine.</li>
+        <li><b>Nezávislý pohľad.</b> Porovnávam viaceré inštitúcie <span class="ph">[DOPLNIŤ: partneri]</span> a odporúčam to, čo sedí vám.</li>
+        <li><b>Zrozumiteľnosť.</b> Každé odporúčanie vysvetlím ľudskou rečou, vrátane nákladov.</li>
+      </ul>
+      <button type="button" class="btn-anim dark" data-open-consult>Dohodnúť konzultáciu</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. REFERENCIE + FAQ ===== -->
+<section id="referencie">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Referencie</span><h2>Dôvera, ktorá sa buduje rokmi</h2></div>
+    <div class="refs">
+      <article class="ref"><p><span class="ph">[DOPLNIŤ: reálna referencia o hypotéke, so súhlasom klienta]</span></p><cite>Meno P.</cite></article>
+      <article class="ref"><p><span class="ph">[DOPLNIŤ: reálna referencia o investovaní alebo pláne]</span></p><cite>Meno P.</cite></article>
+      <article class="ref"><p><span class="ph">[DOPLNIŤ: reálna referencia o servise a komunikácii]</span></p><cite>Meno P.</cite></article>
+    </div>
+    <div class="faq" id="faq">
+      <div class="head" style="text-align:center;margin-inline:auto"><span class="kicker">FAQ</span><h2>Časté otázky</h2></div>
+      <details><summary>Koľko stojí konzultácia a je nezáväzná?</summary><p>Úvodné stretnutie je nezáväzné <span class="ph">[DOPLNIŤ: potvrďte]</span>. Model odmeňovania <span class="ph">[DOPLNIŤ: provízia / poplatok]</span> vysvetlím vopred, ešte pred akýmkoľvek rozhodnutím.</p></details>
+      <details><summary>Online alebo osobné stretnutie?</summary><p>Podľa vášho pohodlia. Online cez videohovor, alebo osobne <span class="ph">[DOPLNIŤ: mestá / región]</span>. Dokumenty viete bezpečne odovzdať aj elektronicky.</p></details>
+      <details><summary>Viete skontrolovať moje staré zmluvy?</summary><p>Áno. Revízia existujúcej hypotéky, poistenia aj investícií je bežná súčasť spolupráce. Často sa nájdu zbytočné platby alebo nekryté riziká.</p></details>
+      <details><summary>Čo sa stane, keď sa zmení moja situácia?</summary><p>Plán nie je jednorazový. Pri zmene práce, rodiny alebo príjmu ho spoločne upravíme a pri hypotékach vás upozorním na blížiacu sa refixáciu.</p></details>
+      <details><summary>Čo mám priniesť na prvé stretnutie?</summary><p>Stačí hrubý prehľad príjmov a výdavkov a existujúce zmluvy, ak nejaké máte. Ak nie, začneme od nuly.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. NÁSTROJE ===== -->
+<section id="nastroje" class="alt">
+  <div class="wrap">
+    <div class="head"><span class="kicker">Nástroje</span><h2>Vyskúšajte si čísla sami</h2><p>Tri orientačné kalkulačky, ktoré sa prepočítavajú okamžite. Výsledok môžete jedným klikom prebrať so mnou.</p></div>
+    <div class="tabs" role="tablist" aria-label="Finančné nástroje">
+      <button role="tab" id="t-dsti" aria-controls="p-dsti" aria-selected="true">DSTI kalkulačka</button>
+      <button role="tab" id="t-inv" aria-controls="p-inv" aria-selected="false">Investičná kalkulačka</button>
+      <button role="tab" id="t-bud" aria-controls="p-bud" aria-selected="false">Rozpočet</button>
+    </div>
+    <div class="panel on" id="p-dsti" role="tabpanel" aria-labelledby="t-dsti" data-tool="dsti"><div class="tcard"><h3>Vstupy</h3><div class="fields"></div><div class="actions"><button type="button" class="btn-anim dark sm reset">Obnoviť predvolené</button></div></div><div class="tcard out" aria-live="polite"></div></div>
+    <div class="panel" id="p-inv" role="tabpanel" aria-labelledby="t-inv" data-tool="inv"><div class="tcard"><h3>Vstupy</h3><div class="fields"></div><div class="actions"><button type="button" class="btn-anim dark sm reset">Obnoviť predvolené</button></div></div><div class="tcard out" aria-live="polite"></div></div>
+    <div class="panel" id="p-bud" role="tabpanel" aria-labelledby="t-bud"><div class="tcard"><h3>Mesačný rozpočet</h3><h4>Príjmy</h4><div id="b-inc"></div><button type="button" class="addrow" data-add="inc">+ Pridať príjem</button><h4>Výdavky</h4><div id="b-exp"></div><button type="button" class="addrow" data-add="exp">+ Pridať výdavok</button><div class="actions"><button type="button" class="btn-anim dark sm reset">Obnoviť predvolené</button></div></div><div class="tcard out" aria-live="polite"></div></div>
+  </div>
+</section>
+</main>
+
+<!-- ===== VYLEPŠENÉ MODÁLNE OKNO KONZULTÁCIE ===== -->
+<div class="modal-backdrop" id="consult-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <span class="kicker">Konzultácia</span>
+        <h2 id="modal-title">Začnime 30-minútovým rozhovorom</h2>
+        <p>Nezáväzne si povieme, čo riešite a kde môžem byť užitočný. Ozvem sa do 24 hodín <span class="ph" style="color:#fff">[DOPLNIŤ: potvrďte]</span>.</p>
+      </div>
+      <button type="button" class="modal-close" aria-label="Zavrieť okno konzultácie">×</button>
+    </div>
+    <div class="modal-body">
+      <dl class="info" style="margin:0">
+        <dt>E-mail</dt><dd><a href="mailto:info@priklad.sk">[DOPLNIŤ: e-mail]</a></dd>
+        <dt>Telefón</dt><dd><a href="tel:+421900000000">[DOPLNIŤ: telefón]</a></dd>
+        <dt>Pôsobnosť</dt><dd>[DOPLNIŤ: celé Slovensko / región] · online aj osobne</dd>
+      </dl>
+      <form id="form" novalidate>
+        <div class="row">
+          <label>Meno<input name="meno" autocomplete="name" required></label>
+          <label>Telefón<input name="tel" type="tel" autocomplete="tel"></label>
+        </div>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+        <fieldset class="chips"><legend>S čím vám môžem pomôcť?</legend>
+          <label><input type="checkbox" name="o" value="hypoteka"><span>Hypotéka</span></label>
+          <label><input type="checkbox" name="o" value="investicie"><span>Investovanie</span></label>
+          <label><input type="checkbox" name="o" value="poistenie"><span>Poistenie</span></label>
+          <label><input type="checkbox" name="o" value="plan"><span>Finančný plán</span></label>
+          <label><input type="checkbox" name="o" value="revizia"><span>Revízia zmlúv</span></label>
+        </fieldset>
+        <label>Správa<textarea name="sprava" placeholder="Čo riešite? Stačí pár viet."></textarea></label>
+        <label class="check"><input type="checkbox" name="gdpr" required><span>Oboznámil/a som sa s <a href="#" style="text-decoration:underline">informáciami o spracúvaní osobných údajov</a>.</span></label>
+        <button class="btn-anim gold" type="submit">Odoslať dopyt</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 [DOPLNIŤ: obchodné meno] · IČO [DOPLNIŤ]<br>Registrácia v registri NBS: [DOPLNIŤ: číslo a typ registrácie]<br>Poistenie zodpovednosti: [DOPLNIŤ]</div>
+    <div><a href="#">Ochrana osobných údajov</a> · <a href="#">Cookies</a> · <a href="#">Informácie pre klienta</a> · <button type="button" style="background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline" data-open-consult>Dohodnúť konzultáciu</button></div>
+  </div>
+</footer>
+
+<script>
+/* Sticky hlavička + aktívne zvýrazňovanie sekcie v navigácii (Scroll Spy) */
+const h=document.getElementById('top');
+const navLinks=[...document.querySelectorAll('#menu a[href^="#"]')];
+const sections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+const updateNav=()=>{
+  h.classList.toggle('solid',scrollY>30);
+  const pos=scrollY+140;
+  let active=sections[0];
+  for(const sec of sections){
+    if(sec.offsetTop<=pos)active=sec;
+  }
+  navLinks.forEach(a=>a.classList.toggle('on',active&&a.getAttribute('href')==='#'+active.id));
+};
+updateNav();
+addEventListener('scroll',updateNav,{passive:true});
+
+/* Mobilné menu */
+const b=document.querySelector('.burger'),m=document.getElementById('menu');
+const closeMenu=()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false')};
+b.addEventListener('click',()=>b.setAttribute('aria-expanded',m.classList.toggle('open')));
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+
+/* Modálna karta konzultácie */
+const modal=document.getElementById('consult-modal');
+const modalCloseBtn=modal.querySelector('.modal-close');
+const formEl=document.getElementById('form');
+let lastFocused=null;
+
+const openConsult=(opts={})=>{
+  lastFocused=document.activeElement;
+  closeMenu();
+  if(typeof opts.topic==='string'){
+    formEl.querySelectorAll('input[name=o]').forEach(c=>c.checked=c.value===opts.topic);
+  }
+  if(typeof opts.message==='string'){
+    formEl.sprava.value=opts.message;
+  }
+  modal.hidden=false;
+  requestAnimationFrame(()=>modal.classList.add('open'));
+  document.body.classList.add('modal-open');
+  setTimeout(()=>formEl.meno.focus({preventScroll:true}),70);
+};
+
+const closeConsult=()=>{
+  modal.classList.remove('open');
+  document.body.classList.remove('modal-open');
+  setTimeout(()=>{if(!modal.classList.contains('open'))modal.hidden=true},320);
+  if(lastFocused&&typeof lastFocused.focus==='function'){
+    lastFocused.focus({preventScroll:true});
+    lastFocused=null;
+  }
+};
+
+document.querySelectorAll('[data-open-consult]').forEach(btn=>{
+  btn.addEventListener('click',e=>{e.preventDefault();openConsult()});
+});
+modalCloseBtn.addEventListener('click',closeConsult);
+modal.addEventListener('click',e=>{if(e.target===modal)closeConsult()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(!modal.hidden)closeConsult();
+    else closeMenu();
+  }
+});
+
+/* FAQ – po otvorení zavrie ostatné */
+document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.faq details').forEach(o=>{if(o!==d)o.open=false})}));
+
+/* ===== NÁSTROJE: DSTI, investície, rozpočet ===== */
+(()=>{
+const NF=new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const eur=n=>NF.format(Math.round(n));
+const pct=n=>new Intl.NumberFormat('sk-SK',{maximumFractionDigits:1}).format(n)+' %';
+const compact=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' mil. €':Math.round(n/1000)+' tis. €';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LEGAL='Orientačný výpočet, nie ponuka ani záväzné poradenstvo. Presné podmienky určuje banka a platné pravidlá NBS. <span class="ph">[DOPLNIŤ: orientačný charakter výpočtov / údaje sprostredkovateľa]</span>';
+const INF=2.5, LIVE_BASE=300, LIVE_PERSON=150;
+const CTA='<div class="actions"><button type="button" class="btn-anim gold sm cta-t">Prebrať výsledok s poradcom</button></div>';
+
+const toForm=(topic,text)=>openConsult({topic,message:text});
+
+/* Záložky */
+const tabs=[...document.querySelectorAll('.tabs [role=tab]')];
+const sel=t=>tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',on)});
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>sel(t));t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];sel(n);n.focus()}})});
+sel(tabs[0]);
+
+/* Generátor vstupov */
+const fld=(t,f)=>f.chk?`<label class="sw"><input type="checkbox" data-k="${f.id}" ${f.val?'checked':''}> ${f.label}</label>`:`<div class="fld"><label for="${t}-${f.id}">${f.label}</label><div class="fin"><input type="number" id="${t}-${f.id}" data-k="${f.id}" min="${f.min}" max="${f.max}" step="${f.step}" value="${f.val}" inputmode="decimal"><span>${f.unit}</span></div><input type="range" aria-label="${f.label}" data-r="${f.id}" min="${f.min}" max="${f.max}" step="${f.step}" value="${f.val}"></div>`;
+const getv=(root,f)=>{const i=root.querySelector(`[data-k="${f.id}"]`);return f.chk?(i.checked?1:0):Math.min(f.max,Math.max(f.min,parseFloat(i.value)||0))};
+
+/* Graf vývoja investície */
+const bars=rows=>{const W=640,H=270,L=58,B=26,T=10,n=rows.length,mx=Math.max(...rows.map(r=>Math.max(r.b,r.d)),1),bw=(W-L-6)/n,y=v=>T+(H-T-B)*(1-v/mx);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graf vývoja investície po rokoch: vklady a zhodnotenie" style="width:100%;height:auto">`;
+ [0,.5,1].forEach(k=>{const v=mx*k;s+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--muted)">${compact(v)}</text>`});
+ rows.forEach((r,i)=>{const x=L+i*bw+bw*.12,w=bw*.76,dp=Math.min(r.d,r.b),g=Math.max(0,r.b-r.d);
+  s+=`<rect x="${x}" y="${y(dp)}" width="${w}" height="${Math.max(0,y(0)-y(dp))}" fill="#5b7bb5"/><rect x="${x}" y="${y(dp+g)}" width="${w}" height="${Math.max(0,y(dp)-y(dp+g))}" fill="var(--gold)"/>`;
+  if(n<=12||r.y%5===0||r.y===1)s+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--muted)">${r.y}</text>`});
+ return s+'</svg>'};
+
+const TOOLS={
+ dsti:{topic:'hypoteka',f:[
+  {id:'inc',label:'Čistý mesačný príjem',min:300,max:6000,step:50,val:1800,unit:'€'},
+  {id:'ex',label:'Existujúce mesačné splátky (úvery, lízing, kreditky)',min:0,max:2000,step:10,val:150,unit:'€'},
+  {id:'nw',label:'Nová plánovaná mesačná splátka',min:0,max:2500,step:10,val:450,unit:'€'},
+  {id:'dep',label:'Vyživované osoby',min:0,max:6,step:1,val:1,unit:'os.'}],
+  calc(v){
+   const {inc,ex,nw,dep}=v,live=LIVE_BASE+dep*LIVE_PERSON,cur=ex/inc*100,aft=(ex+nw)/inc*100;
+   const r40=Math.max(0,inc*.4-ex-nw),r60=Math.max(0,inc*.6-ex-nw),left=inc-ex-nw;
+   const st=aft<=40?['ok','Zdravé pásmo','Splátky sú v pohodlnom rámci.']:aft<=60?['mid','Hraničné pásmo','Splátky tvoria väčšiu časť príjmu a banka môže posudzovať prísnejšie.']:['bad','Rizikové pásmo','Splátky presahujú rozumnú mieru. Žiadosť môže byť zamietnutá a rozpočet je krehký.'];
+   return {sum:`Prebral by som s poradcom výsledok DSTI kalkulačky: príjem ${eur(inc)}, existujúce splátky ${eur(ex)}, nová splátka ${eur(nw)}, DSTI po novej splátke ${pct(aft)}.`,
+   html:`<span class="badge b-${st[0]}">${st[1]}</span><div class="big">${pct(aft)}</div><p>DSTI po započítaní novej splátky (teraz ${pct(cur)}). ${st[2]}</p><div class="gauge"><i style="left:${Math.min(aft,100)}%"></i></div><div class="gl"><span style="left:0;transform:none">0 %</span><span style="left:40%">40 %</span><span style="left:60%">60 %</span><span style="right:0;transform:none">100 %</span></div><div class="kpis"><div class="kpi"><small>Ďalší priestor do 40 % príjmu</small><b>${eur(r40)}</b></div><div class="kpi"><small>Ďalší priestor do 60 % príjmu</small><b>${eur(r60)}</b></div><div class="kpi"><small>Zostáva po splátkach</small><b>${eur(left)}</b></div><div class="kpi"><small>Po odpočítaní životnej rezervy (${eur(live)})</small><b>${eur(left-live)}</b></div></div><p class="legal">Pásma 40 % a 60 % sú orientačné, nie oficiálne limity. Životná rezerva je odhad (${eur(LIVE_BASE)} + ${eur(LIVE_PERSON)} na osobu). ${LEGAL}</p>`}}},
+ inv:{topic:'investicie',f:[
+  {id:'init',label:'Počiatočný jednorazový vklad',min:0,max:200000,step:500,val:5000,unit:'€'},
+  {id:'mon',label:'Pravidelný mesačný vklad',min:0,max:5000,step:10,val:200,unit:'€'},
+  {id:'yrs',label:'Investičný horizont',min:1,max:40,step:1,val:20,unit:'rokov'},
+  {id:'ret',label:'Očakávaný ročný výnos',min:0,max:15,step:.5,val:6,unit:'% p.a.'},
+  {id:'grow',label:'Ročné navyšovanie mesačného vkladu',min:0,max:10,step:.5,val:0,unit:'% ročne'},
+  {id:'real',chk:1,val:0,label:`Zohľadniť infláciu (${String(INF).replace('.',',')} % ročne), reálna kúpna sila`}],
+  calc(v){
+   const rm=Math.pow(1+v.ret/100,1/12)-1;let bal=v.init,dep=v.init;const rows=[];
+   for(let yr=1;yr<=v.yrs;yr++){const mm=v.mon*Math.pow(1+v.grow/100,yr-1);for(let i=0;i<12;i++){bal=bal*(1+rm)+mm;dep+=mm}rows.push({y:yr,b:bal/(v.real?Math.pow(1+INF/100,yr):1),d:dep})}
+   const L=rows[rows.length-1],gain=L.b-L.d;
+   const tr=rows.map(r=>`<tr><td>${r.y}.</td><td>${eur(r.d)}</td><td>${eur(r.b-r.d)}</td><td>${eur(r.b)}</td></tr>`).join('');
+   return {sum:`Prebral by som s poradcom výsledok investičnej kalkulačky: vklad ${eur(v.init)} + ${eur(v.mon)} mesačne, ${v.yrs} rokov, výnos ${pct(v.ret)} p.a., konečná hodnota ${eur(L.b)}${v.real?' (v dnešných cenách)':''}.`,
+   html:`<small class="kpi"><small>Konečná hodnota po ${v.yrs} rokoch${v.real?' (v dnešných cenách)':''}</small></small><div class="big">${eur(L.b)}</div><div class="kpis"><div class="kpi"><small>Vaše vklady spolu</small><b>${eur(L.d)}</b></div><div class="kpi"><small>Zhodnotenie</small><b>${eur(gain)}</b></div></div><div class="chartleg"><span><i style="background:#5b7bb5"></i>Vklady</span><span><i style="background:var(--gold)"></i>Zhodnotenie</span></div>${bars(rows)}<details style="margin-top:1rem"><summary style="font-size:.95rem">Rozpis po rokoch</summary><div class="tbl"><table><thead><tr><th>Rok</th><th>Vklady</th><th>Zhodnotenie</th><th>Hodnota</th></tr></thead><tbody>${tr}</tbody></table></div></details><p class="legal">Výnos nie je zaručený a hodnota investície môže klesnúť aj stúpnuť. Výpočet nezohľadňuje poplatky ani dane. ${LEGAL}</p>`}}}
+};
+
+document.querySelectorAll('.panel[data-tool]').forEach(p=>{
+ const T=TOOLS[p.dataset.tool],out=p.querySelector('.out'),box=p.querySelector('.fields');
+ box.innerHTML=T.f.map(f=>fld(p.dataset.tool,f)).join('');
+ const run=()=>{const v={};T.f.forEach(f=>v[f.id]=getv(p,f));const r=T.calc(v);p._sum=r.sum;out.innerHTML=r.html+CTA};
+ p.addEventListener('input',e=>{const t=e.target;if(t.dataset.k&&t.type==='number'){const r=p.querySelector(`[data-r="${t.dataset.k}"]`);if(r)r.value=t.value}if(t.dataset.r){p.querySelector(`[data-k="${t.dataset.r}"]`).value=t.value}run()});
+ p.querySelector('.reset').addEventListener('click',()=>{T.f.forEach(f=>{const i=p.querySelector(`[data-k="${f.id}"]`);if(f.chk)i.checked=!!f.val;else{i.value=f.val;p.querySelector(`[data-r="${f.id}"]`).value=f.val}});run()});
+ out.addEventListener('click',e=>{if(e.target.closest('.cta-t'))toForm(T.topic,p._sum)});
+ run();
+});
+
+/* Rozpočet */
+const B0={inc:[['Čistá mzda / príjem z podnikania',1800],['Iné príjmy',0]],exp:[['Bývanie a energie',600],['Strava a domácnosť',380],['Doprava a auto',180],['Úvery a splátky',150],['Poistenie a zdravie',80],['Voľný čas a deti',200],['Úspory a investície',100]]};
+const bp=document.getElementById('p-bud'),bo=bp.querySelector('.out');
+const COL=['#2f4f8f','#5b7bb5','#c0913f','#3f9b6a','#8c6a2a','#b86fa0','#7fb0c9','#c24a3c','#999999'];
+let B;
+const rowH=(k,n,v,i)=>`<div class="brow"><input class="bn" data-g="${k}" value="${esc(n)}" aria-label="Názov položky"><input type="number" class="bv" min="0" step="10" value="${v}" aria-label="Suma v eurách" inputmode="decimal"><button type="button" data-del="${k}:${i}" aria-label="Odstrániť položku">×</button></div>`;
+const readB=()=>{const o={inc:[],exp:[]};bp.querySelectorAll('.brow').forEach(r=>{const n=r.querySelector('.bn');o[n.dataset.g].push([n.value,Math.max(0,parseFloat(r.querySelector('.bv').value)||0)])});return o};
+const calcB=()=>{
+ const b=readB(),inc=b.inc.reduce((s,r)=>s+r[1],0),exp=b.exp.reduce((s,r)=>s+r[1],0),sur=inc-exp;
+ const list=b.exp.filter(r=>r[1]>0),top=[...list].sort((a,c)=>c[1]-a[1])[0];
+ let off=0;
+ const segs=list.map((e,i)=>{const p=e[1]/exp*100,c=`<circle r="15.9155" cx="21" cy="21" fill="none" stroke="${COL[i%COL.length]}" stroke-width="6" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${-off}" transform="rotate(-90 21 21)"/>`;off+=p;return c}).join('');
+ const leg=list.map((e,i)=>`<li><i style="background:${COL[i%COL.length]}"></i>${esc(e[0])}: <b>${eur(e[1])}</b> (${pct(e[1]/exp*100)})</li>`).join('');
+ let adv;
+ if(!inc)adv='Zadajte aspoň jeden príjem, aby sme mohli vyhodnotiť rozpočet.';
+ else if(sur<0)adv=`Výdavky prevyšujú príjmy o ${eur(-sur)} mesačne. Začnite pri najväčšej položke${top?`: ${esc(top[0])} (${eur(top[1])})`:''} a skontrolujte, kde sa dá ušetriť.`;
+ else{const rate=sur/inc*100,tgt=exp*3;adv=`Voľný zostatok je ${pct(rate)} príjmu. Finančná rezerva na 3 mesiace výdavkov je ${eur(tgt)}`+(sur>0?`, pri tomto zostatku ju nasporíte približne za ${Math.ceil(tgt/sur)} mes.`:'.')+(rate<10?' Skúste nájsť priestor na úsporu aspoň 10 % príjmu.':' Ak rezervu už máte, zvážte dlhodobé investovanie.')}
+ bp._sum=`Prebral by som s poradcom svoj rozpočet: príjmy ${eur(inc)}, výdavky ${eur(exp)}, mesačný ${sur>=0?'prebytok':'deficit'} ${eur(Math.abs(sur))}.`;
+ bo.innerHTML=`<span class="badge ${sur<0?'b-bad':sur/(inc||1)<.1?'b-mid':'b-ok'}">${sur<0?'Deficit':'Prebytok'}</span><div class="big">${eur(sur)}</div><p>Mesačný zostatok po všetkých výdavkoch.</p><div class="kpis"><div class="kpi"><small>Celkové príjmy</small><b>${eur(inc)}</b></div><div class="kpi"><small>Celkové výdavky</small><b>${eur(exp)}</b></div></div>${exp?`<div class="donut"><svg viewBox="0 0 42 42" role="img" aria-label="Rozloženie výdavkov podľa kategórií"><circle r="15.9155" cx="21" cy="21" fill="none" stroke="var(--line)" stroke-width="6"/>${segs}</svg><ul class="leg">${leg}</ul></div>`:''}<p><b>Zhrnutie:</b> ${adv}</p><p class="legal">Úspory a investície sa počítajú ako výdavok, zostatok je voľná suma navyše. ${LEGAL}</p>`+CTA;
+};
+const drawB=()=>{['inc','exp'].forEach(k=>bp.querySelector('#b-'+k).innerHTML=B[k].map((r,i)=>rowH(k,r[0],r[1],i)).join(''));calcB()};
+bp.addEventListener('input',calcB);
+bp.addEventListener('click',e=>{
+ const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');
+ if(a){B=readB();B[a.dataset.add].push(['Nová položka',0]);drawB()}
+ else if(d){const[k,i]=d.dataset.del.split(':');B=readB();if(B[k].length>1){B[k].splice(+i,1);drawB()}}
+ else if(e.target.closest('.reset')){B=JSON.parse(JSON.stringify(B0));drawB()}
+ else if(e.target.closest('.cta-t'))toForm('plan',bp._sum);
+});
+B=JSON.parse(JSON.stringify(B0));drawB();
+})();
+
+/* Formulár – validácia a spätná väzba */
+const f=document.getElementById('form'),s=f.querySelector('.status');
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const d=new FormData(f),bad=[];
+  f.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));
+  if(!d.get('meno').trim())bad.push(f.meno);
+  if(!/^\S+@\S+\.\S+$/.test(d.get('email').trim()))bad.push(f.email);
+  if(!d.get('gdpr'))bad.push(f.gdpr);
+  if(bad.length){bad.forEach(x=>x.classList.add('err'));bad[0].focus();s.textContent='Skontrolujte prosím označené polia.';return}
+  s.textContent='Ďakujem! Ozvem sa vám do 24 hodín. (ukážka)';f.reset();
+});
+</script>
+</body>
+</html>
